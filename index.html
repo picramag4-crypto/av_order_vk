@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>АВ — заказать</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div>
+      <div class="logo">АВ</div>
+
+      <div>
+        <h1>Кофе и бургеры</h1>
+        <p>Электрогорск · Вокзальная площадь, 1А</p>
+      </div>
+    </div>
+
+    <button id="openCart" class="cart-btn">
+      🛒 <span id="cartCount">0</span>
+    </button>
+  </header>
+
+  <section class="season-hero winter-hero">
+
+    <div class="winter-decoration" aria-hidden="true"></div>
+
+    <div class="season-badge">ЗИМА В АВ</div>
+
+    <h2>Зима начинается<br>с чего-то вкусного</h2>
+
+    <p>
+      Горячий кофе, любимые бургеры
+      и немного новогоднего настроения.
+    </p>
+
+    <button class="season-button"
+      onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">
+      Выбрать что-то вкусное →
+    </button>
+
+  </section>
+  <!-- Витрина: Сегодня в АВ -->
+  <section id="featuredToday" class="featured-today-section hidden">
+
+    <div class="featured-today-heading">
+      <div>
+        <span class="featured-eyebrow">ПОПРОБУЙТЕ</span>
+        <h2>Сегодня в АВ</h2>
+      </div>
+      <p>Наши рекомендации</p>
+    </div>
+
+    <div id="featuredTodayGrid" class="featured-today-grid"></div>
+
+  </section>
+  <div id="lunchPromo" class="hidden">
+    🔥 Счастливые часы: скидка 20% на всё меню
+    <div id="promoTimer"></div>
+  </div>
+
+  <div id="loyaltyCard" class="loyalty-card hidden">
+    <div class="loyalty-premium-card">
+      <div class="loyalty-card-top">
+        <div>
+          <div class="loyalty-eyebrow">КОФЕЙНЯ-БУРГЕРНАЯ</div>
+          <div class="loyalty-brand">АВ</div>
+          <div class="loyalty-card-caption">Карта гостя</div>
+        </div>
+        <div class="loyalty-star" aria-hidden="true">✳</div>
+      </div>
+
+      <div class="loyalty-balance-label">ВАШИ БОНУСЫ</div>
+      <div class="loyalty-balance-value" id="loyaltyBalance">0 ₽</div>
+
+      <div class="loyalty-card-divider"></div>
+
+      <div class="loyalty-card-bottom">
+        <span class="loyalty-status-dot"></span>
+        <span>Бонусы за ваши любимые заказы</span>
+      </div>
+    </div>
+
+    <button
+      id="loyaltyHistoryBtn"
+      class="loyalty-history-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="loyaltyHistoryPanel"
+    >
+      <span class="loyalty-history-icon">↗</span>
+      <span class="loyalty-history-button-text">
+        <strong>История бонусов</strong>
+        <small>Начисления, списания и возвраты</small>
+      </span>
+      <span class="loyalty-history-arrow">⌄</span>
+    </button>
+
+    <div id="loyaltyHistoryPanel" class="loyalty-history-panel hidden">
+      <h3>История операций</h3>
+      <div id="loyaltyHistoryList"></div>
+    </div>
+
+    <button
+      id="loyaltyRulesBtn"
+      class="loyalty-rules-link"
+      type="button"
+      aria-haspopup="dialog"
+      aria-controls="loyaltyRulesModal"
+    >
+      Правила программы
+    </button>
+  </div>
+
+  <main>
+
+    <div class="notice">
+      🚗 Доставка по городу — 200 ₽
+      · 🚶 Самовывоз — бесплатно
+    </div>
+
+    <section class="main-menu-section">
+
+      <div class="section-heading">
+        <div>
+          <span>☕</span>
+          <h2>Меню АВ</h2>
+        </div>
+
+        <p>Любимые позиции</p>
+      </div>
+
+      <div
+        id="categories"
+        class="categories">
+      </div>
+
+      <section
+        id="menu"
+        class="menu-grid">
+      </section>
+
+    </section>
+
+  </main>
+
+  <div id="cartDrawer" class="drawer hidden">
+    <div class="drawer-card">
+
+      <div class="drawer-head cart-head">
+        <div>
+          <h2>Ваша корзина</h2>
+          <div id="cartMeta" class="cart-meta">0 позиций · 0 ₽</div>
+        </div>
+
+        <button id="closeCart" class="drawer-close">✕</button>
+      </div>
+
+      <div id="cartItems" class="cart-items"></div>
+
+      <div id="loyaltyRedeemCard" class="loyalty-redeem-card">
+        <div class="loyalty-section-title">
+          <div>
+            <div class="loyalty-eyebrow">ВАША ВЫГОДА</div>
+            <h3>Оплатить бонусами</h3>
+          </div>
+          <span class="loyalty-gift-icon">✦</span>
+        </div>
+
+        <div id="loyaltyHint" class="loyalty-hint">
+          Бонусами можно оплатить до 20% стоимости товаров.
+        </div>
+
+        <label class="loyalty-input-label" for="loyaltyRedeemInput">
+          Сколько списать?
+        </label>
+
+        <div class="loyalty-input-wrap">
+          <input
+            id="loyaltyRedeemInput"
+            type="number"
+            min="0"
+            step="1"
+            value="0"
+            placeholder="0"
+            inputmode="numeric"
+          />
+          <span>₽</span>
+        </div>
+
+        <div id="loyaltyMaxRedeem" class="loyalty-max-info"></div>
+
+        <button id="redeemMaxBtn" class="loyalty-max-btn" type="button">
+          ✦ Списать максимум
+        </button>
+      </div>
+
+      <div id="deliveryProgress" class="delivery-progress hidden">
+        <div class="delivery-progress-title">
+          <span>🚚</span>
+          <div>
+            <strong id="deliveryProgressText">
+              До бесплатной доставки осталось 2 000 ₽
+            </strong>
+
+            <div class="delivery-progress-sub">
+              <span id="deliveryProgressAmount">0 ₽ / 2 000 ₽</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="delivery-progress-bar">
+          <div id="deliveryProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="summary cart-summary">
+
+        <div>
+          <span>Товары</span>
+          <strong id="subtotal">0 ₽</strong>
+        </div>
+
+        <div id="loyaltyDiscountRow" class="hidden">
+          <span>⭐ Списано бонусов</span>
+          <strong id="loyaltyDiscount">0 ₽</strong>
+        </div>
+
+        <div>
+          <span>Доставка</span>
+          <strong id="deliveryFee">0 ₽</strong>
+        </div>
+
+        <div class="total">
+          <span>Итого</span>
+          <strong id="total">0 ₽</strong>
+        </div>
+
+      </div>
+
+      <div class="checkout">
+
+        <h3>Как получите заказ?</h3>
+
+        <div class="choice-group">
+
+          <label class="choice-card">
+            <input
+              type="radio"
+              name="fulfillment"
+              value="pickup"
+              checked
+            >
+
+            <span class="choice-icon">🚶</span>
+
+            <span class="choice-text">
+              <strong>Самовывоз</strong>
+              <small>Бесплатно</small>
+            </span>
+          </label>
+
+          <label class="choice-card">
+            <input
+              type="radio"
+              name="fulfillment"
+              value="delivery"
+            >
+
+            <span class="choice-icon">🚗</span>
+
+            <span class="choice-text">
+              <strong>Доставка</strong>
+              <small>200 ₽ · от 2 000 ₽ бесплатно</small>
+            </span>
+          </label>
+
+        </div>
+
+        <div id="deliveryFields" class="hidden">
+          <input
+            id="address"
+            placeholder="Адрес доставки в Электрогорске"
+          >
+        </div>
+
+        <h3>Контакты</h3>
+
+        <div class="contact-fields">
+
+          <input
+            id="name"
+            placeholder="Ваше имя"
+          >
+
+          <input
+            id="phone"
+            placeholder="+7 ___ ___-__-__"
+            inputmode="tel"
+          >
+
+          <textarea
+            id="comment"
+            placeholder="Комментарий к заказу"
+          ></textarea>
+
+        </div>
+
+        <h3>Оплата при получении</h3>
+
+        <div class="choice-group payment-group">
+
+          <label class="choice-card">
+            <input
+              type="radio"
+              name="payment"
+              value="cash"
+              checked
+            >
+
+            <span class="choice-icon">💵</span>
+
+            <span class="choice-text">
+              <strong>Наличными</strong>
+              <small>При получении</small>
+            </span>
+          </label>
+
+          <label class="choice-card">
+            <input
+              type="radio"
+              name="payment"
+              value="qr"
+            >
+
+            <span class="choice-icon">📱</span>
+
+            <span class="choice-text">
+              <strong>QR-кодом</strong>
+              <small>При получении</small>
+            </span>
+          </label>
+
+        </div>
+
+        <button
+          id="checkoutBtn"
+          class="primary checkout-main-btn"
+          type="button"
+        >
+          Оформить заказ
+        </button>
+
+        <p class="small checkout-note">
+          Заказ сформируется внутри приложения. Оплата — при получении.
+        </p>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div id="modal" class="modal hidden">
+
+    <div class="modal-card">
+
+      <button
+        id="modalClose"
+        class="modal-close">
+        ✕
+      </button>
+
+      <h3 id="modalTitle"></h3>
+
+      <p id="modalDesc"></p>
+
+      <div id="modalOptions"></div>
+
+      <button
+        id="modalAdd"
+        class="primary">
+        Добавить в корзину
+      </button>
+
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+
+  <div id="loyaltyRulesModal" class="loyalty-rules-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="loyaltyRulesTitle">
+    <section class="loyalty-rules-dialog">
+
+      <div class="loyalty-rules-header">
+        <h2 id="loyaltyRulesTitle">Правила программы лояльности АВ</h2>
+        <button id="loyaltyRulesClose" class="loyalty-rules-close" type="button" aria-label="Закрыть правила">×</button>
+      </div>
+
+      <div class="loyalty-rules-body">
+
+        <p>
+          <strong>Организатор программы:</strong>
+          Индивидуальный предприниматель Афишкин Вячеслав Дмитриевич.<br>
+          <strong>ИНН:</strong> 213017456430.<br>
+          <strong>Адрес:</strong> г. Электрогорск, Вокзальная площадь, д. 1А.<br>
+          <strong>Телефон:</strong> +7 991 198-02-99.
+        </p>
+
+        <h3>1. Как работают бонусы</h3>
+        <p>За выполненный заказ без списания бонусов и без скидки «Счастливые часы» начисляется 3% от стоимости товаров в заказе. Количество бонусов округляется вниз до целого числа. Бонусы зачисляются после завершения заказа.</p>
+
+        <p>1 бонус равен 1 рублю при оплате заказа. Бонусы не являются денежными средствами и не выдаются наличными.</p>
+
+        <h3>2. Списание бонусов</h3>
+        <p>Бонусами можно оплатить не более 20% стоимости товаров в заказе и не больше доступного бонусного баланса. Списание возможно в пределах суммы, которую показывает приложение.</p>
+
+        <p>При списании бонусов новые бонусы за этот заказ не начисляются.</p>
+
+        <h3>3. Скидка «Счастливые часы»</h3>
+        <p>Скидка 20% действует с понедельника по пятницу с 12:00 до 16:00 по московскому времени, если акция отображается в приложении. Скидка применяется к товарам. За заказ со скидкой бонусы не начисляются.</p>
+
+        <p>Скидка «Счастливые часы» и списание бонусов не суммируются: для одного заказа применяется только одно из этих преимуществ.</p>
+
+        <h3>4. Отмена заказа</h3>
+        <p>Если заказ отменён и списанные бонусы подлежат возврату, они возвращаются на бонусный баланс один раз. Для уже завершённого заказа отмена и возврат рассматриваются организатором отдельно.</p>
+
+        <h3>5. Срок действия и использование</h3>
+        <p>На момент публикации фиксированный срок сгорания бонусов не установлен. Бонусы доступны участнику в рамках действующей программы и не могут быть обменены на наличные или переданы другому человеку. Приветственные бонусы не начисляются.</p>
+
+        <h3>6. Вопросы по бонусам</h3>
+        <p>Если баланс или операция отображаются неверно, обратитесь к организатору: [укажите контакт для обращений].</p>
+
+      </div>
+
+      <button id="loyaltyRulesBack" class="loyalty-rules-back" type="button">
+        Вернуться в магазин
+      </button>
+
+    </section>
+  </div>
+
+  <div id="winterSnow" aria-hidden="true"></div>
+
+</body>
+</html>

@@ -675,7 +675,7 @@ async function checkout() {
     NL + NL + "💬 Комментарий: " + (comment || "Нет");
 
   try {
-    const response = await fetch("https://vercel.app", {
+    const response = await fetch(API_BASE_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

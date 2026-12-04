@@ -698,11 +698,12 @@ async function checkout() {
 
     const result = await response.json();
 
-    if (!response.ok) {
+       if (!response.ok) {
       console.error("Ошибка отправки:", result);
-      alert("Заказ сформирован, но не удалось отправить сотрудникам.");
+      alert("Ошибка: " + JSON.stringify(result));
       return;
     }
+
 
     cart = [];
     updateCart();

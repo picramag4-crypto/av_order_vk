@@ -632,6 +632,8 @@ async function checkout() {
 
   localStorage.setItem("av_last_order", JSON.stringify(order));
 
+  const NL = String.fromCharCode(10);
+
   const itemsText = cart
     .map(function (item, index) {
       const opt = item.option ? " (" + item.option + ")" : "";
@@ -647,40 +649,33 @@ async function checkout() {
         rub(item.price * item.qty)
       );
     })
-    .join("\n");
+    .join(NL);
 
   const text =
-    "🔵 ЗАКАЗ ИЗ ВКОНТАКТЕ\n\n" +
-    "👤 Клиент: " +
-    name +
-    "\n" +
-    "📞 Телефон: " +
-    phone +
-    "\n\n" +
-    "🍔 Состав заказа:\n" +
+    "🔵 ЗАКАЗ ИЗ ВКОНТАКТЕ" + NL + NL +
+    "👤 Клиент: " + name + NL +
+    "📞 Телефон: " + phone + NL + NL +
+    "🍔 Состав заказа:" + NL +
     itemsText +
-    "\n\n💵 Товары: " +
-    rub(originalSubtotal) +
+    NL + NL + "💵 Товары: " + rub(originalSubtotal) +
     (discountActive
-      ? "\n🔥 Скидка 20% (12:00–16:00 МСК): −" + rub(discount)
+      ? NL + "🔥 Скидка 20% (12:00–16:00 МСК): −" + rub(discount)
       : "") +
     (fulfillment === "delivery"
-      ? "\n🚗 Доставка: " + (fee === 0 ? "Бесплатно" : rub(fee))
-      : "\n🚶 Самовывоз") +
-    "\n💰 ИТОГО: " +
-    rub(order.total) +
+      ? NL + "🚗 Доставка: " + (fee === 0 ? "Бесплатно" : rub(fee))
+      : NL + "🚶 Самовывоз") +
+    NL + "💰 ИТОГО: " + rub(order.total) +
     (fulfillment === "delivery"
-      ? "\n\n📍 Адрес: " + address
-      : "\n\n📍 Самовывоз: Вокзальная площадь, 1А (вход со стороны вокзала)") +
-    "\n\n💳 Оплата: " +
+      ? NL + NL + "📍 Адрес: " + address
+      : NL + NL + "📍 Самовывоз: Вокзальная площадь, 1А (вход со стороны вокзала)") +
+    NL + NL + "💳 Оплата: " +
     (payment === "cash"
       ? "Наличными при получении"
       : "QR-кодом при получении") +
-    "\n\n💬 Комментарий: " +
-    (comment || "Нет");
+    NL + NL + "💬 Комментарий: " + (comment || "Нет");
 
   try {
-    const response = await fetch(API_BASE_URL + "/api/order", {
+    const response = await fetch("https://vercel.app", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -715,15 +710,16 @@ async function checkout() {
     document.getElementById("cartDrawer").classList.add("hidden");
 
     alert(
-      "✅ Заказ успешно оформлен!\n\n" +
-        "Мы получили ваш заказ и уже передали его на кухню.\n" +
-        "При необходимости администратор свяжется с вами по телефону."
+      "✅ Заказ успешно оформлен!" + NL + NL +
+      "Мы получили ваш заказ и уже передали его на кухню." + NL +
+      "При необходимости администратор свяжется с вами по телефону."
     );
   } catch (error) {
     console.error(error);
     alert("Заказ сформирован, но произошла ошибка при отправке.");
   }
 }
+
 
 boot();
 

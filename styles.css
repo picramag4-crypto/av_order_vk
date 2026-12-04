@@ -1830,8 +1830,6 @@ main{
 .loyalty-rules-back { flex: 0 0 auto; margin: 0 17px 17px; padding: 12px 15px; border: 0; border-radius: 12px; background: #4a3023; color: #fff8ef; font: inherit; font-weight: 700; cursor: pointer; }
 body.loyalty-rules-open { overflow: hidden; }
 @media (max-width: 380px) { .loyalty-rules-header h2 { font-size: 16px; } .loyalty-rules-body { font-size: 12px; } }
-}
-}
 
 /* Компактный блок списания бонусов в корзине */
 #loyaltyRedeemCard {

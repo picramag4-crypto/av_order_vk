@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://vercel.app";
+const API_BASE_URL = "https://functions.yandexcloud.net/d4ekfa4modin57bsr2sk";
 
 let menu = [];
 let cart = [];

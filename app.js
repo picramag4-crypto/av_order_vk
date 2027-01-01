@@ -14,20 +14,41 @@ function lunchDiscountActive() {
     weekday: "short",
     hour: "2-digit",
     minute: "2-digit",
+    month: "numeric",
+    day: "numeric",
+    year: "numeric",
     hour12: false
   }).formatToParts(new Date());
 
-  const hour = Number(parts.find(x => x.type === "hour").value);
-  const weekday = parts.find(x => x.type === "weekday").value;
-  const weekend = weekday === "Sat" || weekday === "Sun";
+  const hour = Number(
+    parts.find(x => x.type === "hour").value
+  );
+
+  const weekday =
+    parts.find(x => x.type === "weekday").value;
+
+  const year = Number(
+    parts.find(x => x.type === "year").value
+  );
+
+  const month = Number(
+    parts.find(x => x.type === "month").value
+  );
+
+  const day = Number(
+    parts.find(x => x.type === "day").value
+  );
+
+  // Временно отключаем скидку со 2 по 10 января 2027 года
+  if (year === 2027 && month === 1 && day >= 2 && day <= 10) {
+    return false;
+  }
+
+  const weekend =
+    weekday === "Sat" || weekday === "Sun";
 
   return !weekend && hour >= 12 && hour < 16;
 }
-
-function discountedAmount(amount) {
-  return lunchDiscountActive() ? Math.round(amount * 0.8) : amount;
-}
-
 function updatePromoTimer() {
   const timer = document.getElementById("promoTimer");
   const promo = document.getElementById("lunchPromo");
